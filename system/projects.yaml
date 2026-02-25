@@ -1,0 +1,61 @@
+# Registro de proyectos — el orquestador usa este archivo para saber
+# qué proyectos existen y cómo asignar misiones a cada uno.
+#
+# Cada proyecto tiene un worker Claude Code que corre en su directorio.
+# El CLAUDE.md en cada directorio da contexto específico al worker.
+
+projects:
+  # Ejemplo: App principal
+  # app:
+  #   path: /opt/app
+  #   description: "Frontend React + API Node.js. App principal de producción."
+  #   stack: "React 18, Node.js 22, TypeScript, PostgreSQL"
+  #   deploy: "docker compose up -d"
+  #   test: "npm test"
+  #   model: sonnet
+  #   max_turns: 30
+
+  # Ejemplo: API microservicio
+  # api:
+  #   path: /opt/api
+  #   description: "API REST en Python FastAPI. Microservicio de pagos."
+  #   stack: "Python 3.12, FastAPI, SQLAlchemy, Redis"
+  #   deploy: "docker compose up -d api"
+  #   test: "pytest"
+  #   model: sonnet
+  #   max_turns: 25
+
+  # Ejemplo: Infraestructura
+  # infra:
+  #   path: /opt/infra
+  #   description: "Terraform + Ansible. Infra como código."
+  #   stack: "Terraform 1.8, Ansible, Docker"
+  #   model: sonnet
+  #   max_turns: 20
+
+  # Operaciones generales de la VM
+  ops:
+    path: /home/user
+    description: "Operaciones generales de la VM. Monitorización, servicios, configs."
+    stack: "Linux, systemd, Redis, nginx"
+    model: sonnet
+    max_turns: 20
+
+  # Ejemplo: Scripts de utilidad
+  # scripts:
+  #   path: /opt/scripts
+  #   description: "Scripts de utilidad, backups, cron jobs, automation."
+  #   stack: "Bash, Python, Bun"
+  #   model: haiku
+  #   max_turns: 15
+
+  # Campos disponibles por proyecto:
+  #   path: (requerido) directorio raíz del proyecto
+  #   description: (requerido) qué hace este proyecto
+  #   stack: (requerido) tecnologías que usa
+  #   deploy: comando de deploy
+  #   test: comando de tests
+  #   model: modelo de Claude para el worker (sonnet, opus, haiku)
+  #   max_turns: máximo de turns del worker
+  #   allowed_tools: lista de herramientas permitidas
+  #   disallowed_tools: lista de herramientas bloqueadas

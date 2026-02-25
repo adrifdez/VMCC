@@ -1,0 +1,19 @@
+{
+  "name": "claude-vm-agent",
+  "version": "4.0.0",
+  "description": "Claude Code orchestrating Claude Codes — VM agent with Telegram + CLI",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "cli": "bun run src/index.ts --cli",
+    "check": "bunx tsc --noEmit"
+  },
+  "dependencies": {
+    "bullmq": "^5.34.8",
+    "grammy": "^1.35.0",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.5"
+  }
+}
